@@ -5,25 +5,19 @@ import { MEMBERSHIP_PLANS } from "@/lib/constants";
 
 export default function Pricing() {
   return (
-    <section className="py-20 sm:py-28 bg-[#f5f0eb]">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-14">
-          <span className="inline-flex items-center gap-2 text-primary-orange font-bold text-xs uppercase tracking-widest mb-4">
-            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16z" clipRule="evenodd" />
-            </svg>
-            PRICING PLAN
-          </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900">
-            Power up your savings with our flexible pricing plans
+    <section className="py-14 sm:py-20 lg:py-28 bg-[#f5f0eb]">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="text-center mb-10 sm:mb-14">
+          <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900">
+            Pricing plans
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-5 sm:gap-6 max-w-5xl mx-auto">
           {MEMBERSHIP_PLANS.map((plan) => (
             <div
               key={plan.id}
-              className={`relative bg-white rounded-2xl p-8 border-2 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${
+              className={`relative bg-white rounded-xl sm:rounded-2xl p-6 sm:p-8 border-2 transition-all duration-300 md:hover:shadow-xl md:hover:-translate-y-1 ${
                 plan.popular ? "border-primary-orange shadow-lg" : "border-slate-200 hover:border-primary-orange/50"
               }`}
             >
@@ -51,7 +45,7 @@ export default function Pricing() {
               </ul>
               <Link
                 href="/membership"
-                className={`block w-full text-center font-bold py-4 rounded-xl transition-all ${
+                className={`block w-full text-center font-bold py-4 rounded-xl transition-colors min-h-[52px] flex items-center justify-center touch-manipulation ${
                   plan.popular
                     ? "bg-primary-orange hover:bg-primary-orange/90 text-white hover:shadow-lg"
                     : "bg-slate-100 hover:bg-primary-orange hover:text-white text-slate-900"

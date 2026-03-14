@@ -1,75 +1,29 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { PHONE, EMAIL, LOCATION } from "@/lib/constants";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const [email, setEmail] = useState("");
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email) window.location.href = `mailto:${EMAIL}?subject=Newsletter signup&body=Subscribe: ${email}`;
-  };
 
   const aboutLinks = [
-    { href: "/#about", label: "About Us" },
-    { href: "/#about", label: "Company History" },
-    { href: "/#services", label: "Our Team" },
-    { href: "/#projects", label: "Our Projects" },
-    { href: "/#contact", label: "Work Process" },
-    { href: "/membership", label: "Pricing Plan" },
+    { href: "/#about", label: "About" },
+    { href: "/#services", label: "Services" },
+    { href: "/#projects", label: "Projects" },
+    { href: "/membership", label: "Pricing" },
   ];
 
   const usefulLinks = [
-    { href: "/#contact", label: "Contact Us" },
-    { href: "/#about", label: "Our Team" },
-    { href: "/membership", label: "Cost Calculator" },
+    { href: "/#contact", label: "Contact" },
     { href: "/#testimonials", label: "Testimonials" },
-    { href: "/membership", label: "Pricing Plan" },
-    { href: "/#contact", label: "Faq" },
-  ];
-
-  const additionalLinks = [
-    { href: "/#", label: "Latest News" },
-    { href: "/#services", label: "Our Services" },
-    { href: "/#services", label: "General Repairs" },
-    { href: "/#projects", label: "Our Projects" },
-    { href: "/#about", label: "Work Process" },
+    { href: "/#faq", label: "FAQ" },
   ];
 
   return (
     <footer className="bg-primary-blue text-white relative overflow-hidden">
-      {/* Subscribe bar */}
-      <div className="py-10 sm:py-12 border-b border-white/10">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-xl sm:text-2xl font-bold mb-6">
-            Subscribe for Get Er Done Handyman alerts, news & insights.
-          </h2>
-          <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-            <input
-              type="email"
-              placeholder="Your Email Address"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="flex-1 min-h-[48px] px-4 py-3.5 rounded-lg border border-white/20 bg-white/10 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-primary-orange text-base"
-            />
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center gap-2 bg-primary-orange hover:bg-primary-orange/90 text-white font-bold px-6 py-3.5 rounded-lg transition-all"
-            >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-              </svg>
-            </button>
-          </form>
-        </div>
-      </div>
-
-      <div className="container mx-auto px-4 py-12 sm:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
+      <div className="container mx-auto px-4 sm:px-6 py-10 sm:py-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
           {/* Logo & contact */}
           <div className="lg:col-span-2">
             <Link href="/" className="inline-block mb-6" aria-label="Get Er Done Handyman - Home">
@@ -78,7 +32,7 @@ export default function Footer() {
                 alt="Get Er Done Handyman"
                 width={180}
                 height={54}
-                className="h-16 w-auto object-contain brightness-0 invert opacity-95 hover:opacity-100"
+                className="h-14 sm:h-16 w-auto object-contain"
                 priority={false}
               />
             </Link>
@@ -101,7 +55,7 @@ export default function Footer() {
             <ul className="space-y-3">
               {aboutLinks.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-slate-400 hover:text-primary-orange transition-colors text-sm">
+                  <Link href={link.href} className="text-slate-400 hover:text-primary-orange transition-colors text-sm py-2 block touch-manipulation">
                     {link.label}
                   </Link>
                 </li>
@@ -109,27 +63,13 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Useful Information */}
+          {/* Links */}
           <div>
-            <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-5">Useful Information</h4>
+            <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-5">Links</h4>
             <ul className="space-y-3">
               {usefulLinks.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-slate-400 hover:text-primary-orange transition-colors text-sm">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Additional Links */}
-          <div>
-            <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-5">Additional Links</h4>
-            <ul className="space-y-3">
-              {additionalLinks.map((link) => (
-                <li key={link.label}>
-                  <Link href={link.href} className="text-slate-400 hover:text-primary-orange transition-colors text-sm">
+                  <Link href={link.href} className="text-slate-400 hover:text-primary-orange transition-colors text-sm py-2 block touch-manipulation">
                     {link.label}
                   </Link>
                 </li>
@@ -138,16 +78,13 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* CTA strip */}
-        <div className="mt-12 pt-10 border-t border-white/10">
-          <p className="text-slate-300 text-sm mb-4">
-            Get Free Estimate. Our online scheduling and payment system is safe
-          </p>
+        {/* CTA */}
+        <div className="mt-10 pt-8 border-t border-white/10">
           <Link
             href="#contact"
-            className="inline-flex items-center gap-2 bg-primary-orange hover:bg-primary-orange/90 text-white font-bold px-6 py-3 rounded-xl transition-all"
+            className="inline-flex items-center justify-center gap-2 bg-primary-orange hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-lg transition-colors min-h-[48px] touch-manipulation"
           >
-            REQUEST WITH ONLINE FORM
+            Get a quote
           </Link>
         </div>
 

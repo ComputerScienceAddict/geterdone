@@ -2,56 +2,23 @@
 
 import { useState } from "react";
 import { PHONE } from "@/lib/constants";
-import Image from "next/image";
 
 const faqs = [
-  { q: "Q: 01. How can I schedule an appointment with Get Er Done Handyman?", a: "Give us a call at 469-954-0070 or use the contact form. We usually get back within 30 minutes during business hours and we'll find a time that works." },
-  { q: "Q: 02. Can I get an estimate or price quote for my job?", a: "Yes. Free estimates, no strings attached. We'll walk you through the work and pricing up front so there are no surprises." },
-  { q: "Q: 03. Does Get Er Done Handyman have a guarantee?", a: "Yes. We stand behind our work. Fully licensed and insured—your property and our crew are covered on every job." },
+  { q: "How do I schedule?", a: "Call 469-954-0070 or use the contact form. We respond within 30 minutes during business hours." },
+  { q: "Do you give free estimates?", a: "Yes. We'll walk you through the work and pricing up front—no surprises." },
+  { q: "Are you licensed and insured?", a: "Yes. Fully licensed and insured. Your property and our crew are covered on every job." },
 ];
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="py-20 sm:py-28 bg-white">
-      <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-12 gap-12 items-start">
-          {/* Left - FAQ image + Call */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="relative rounded-2xl overflow-hidden aspect-[4/3] max-w-md">
-              <Image
-                src="https://handyman.fixherotheme.com/wp-content/uploads/2023/09/faq-img-min.jpg"
-                alt="Handyman service"
-                fill
-                className="object-cover"
-                unoptimized
-              />
-            </div>
-            <div className="bg-primary-orange rounded-2xl p-6 text-center sm:text-left">
-              <p className="text-white/90 text-sm font-semibold uppercase tracking-wider mb-2">
-                Call Any Time
-              </p>
-              <a
-                href={`tel:${PHONE.replace(/-/g, "")}`}
-                className="text-2xl font-black text-white hover:text-slate-100 transition-colors"
-              >
-                {PHONE}
-              </a>
-            </div>
-          </div>
-
-          {/* Right - Accordion */}
-          <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 text-primary-orange font-bold text-xs uppercase tracking-widest mb-4">
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16z" clipRule="evenodd" />
-              </svg>
-              ASKED QUESTION
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-8">
-              Any questions? We&apos;re here to help...
-            </h2>
+    <section id="faq" className="py-14 sm:py-20 bg-white">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="max-w-2xl mx-auto">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-6">
+            FAQs
+          </h2>
 
             <div className="space-y-2">
               {faqs.map((faq, i) => (
@@ -89,7 +56,6 @@ export default function FAQ() {
                   </div>
                 </div>
               ))}
-            </div>
           </div>
         </div>
       </div>

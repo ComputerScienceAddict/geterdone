@@ -55,11 +55,11 @@ export default function Hero() {
   const totalIcons = CIRCLE_ICONS.length;
 
   return (
-    <section className="relative min-h-[80vh] sm:min-h-[85vh] lg:min-h-[90vh] flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-slate-50 to-white pt-20 sm:pt-24 pb-8">
+    <section className="relative flex flex-col items-center overflow-hidden bg-gradient-to-b from-slate-50 to-white">
       {/* Accent strip */}
       <div className="absolute left-0 top-0 bottom-0 w-1.5 sm:w-2 bg-primary-orange" />
 
-      <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12 lg:py-16 relative">
+      <div className="container mx-auto px-4 sm:px-6 pt-4 pb-6 sm:pt-6 sm:pb-8 lg:pt-8 lg:pb-10 relative">
         {/* Hero content - side by side on lg+ */}
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-12 xl:gap-16 max-w-7xl mx-auto">
           {/* Left: text content */}
