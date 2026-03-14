@@ -18,6 +18,12 @@ export const metadata: Metadata = {
   description: "Professional handyman and HVAC services in McKinney, Texas. AC repair, plumbing, electrical, painting, and more. Save $25 on service call fee. Call 469-954-0070.",
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{

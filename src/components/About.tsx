@@ -2,73 +2,50 @@
 
 import Link from "next/link";
 import Image from "next/image";
-
 const features = [
   {
-    title: "Quality Work",
-    desc: "Every job done right the first time with quality materials and skilled craftsmanship.",
-    bg: "bg-primary-blue",
+    title: "High Quality Work",
+    desc: "World best handyman on low hanging fruit to identify a ballpark value.",
+    icon: "🔧",
   },
   {
-    title: "Fast & Reliable",
-    desc: "Same-day service when you need it. We show up when we say we will.",
-    bg: "bg-primary-orange",
+    title: "Smart Repair System",
+    desc: "World best handyman on low hanging fruit to identify a ballpark value.",
+    icon: "⚙️",
   },
+];
+
+const quickLinks = [
+  { label: "Request Services", href: "#contact" },
+  { label: "Special Offers", href: "/membership" },
+  { label: "Visit Our News & Blog", href: "#blog" },
+  { label: "Become a Franchisee", href: "#contact" },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="py-24 bg-slate-50 relative overflow-hidden">
-      {/* Accent shapes */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary-orange/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-primary-blue/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+    <section id="about" className="py-20 sm:py-28 bg-slate-50 relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-96 h-96 bg-primary-orange/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+      <div className="absolute bottom-0 left-0 w-80 h-80 bg-primary-blue/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
 
       <div className="container mx-auto px-4 relative">
-        <div className="grid lg:grid-cols-2 gap-20 items-center">
-          <div className="pl-8 border-l-4 border-primary-orange">
-            <span className="inline-block bg-primary-orange text-white font-bold text-xs uppercase tracking-widest px-3 py-1 rounded mb-6">
-              About Us
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight mb-6">
-              Your McKinney handyman for repairs, renovations & HVAC
-            </h2>
-            <p className="text-lg text-slate-600 leading-relaxed mb-8">
-              Get Er Done has been serving McKinney and the surrounding area for years.
-              From minor fixes to full renovations, we show up on time, quote fairly,
-              and do the job right.
-            </p>
+        {/* Section headers - Fixhero style */}
+        <div className="text-center mb-12 sm:mb-16">
+          <span className="inline-flex items-center gap-2 text-primary-orange font-bold text-xs uppercase tracking-widest mb-4">
+            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16z" clipRule="evenodd" />
+            </svg>
+            ABOUT OUR COMPANY
+          </span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 max-w-3xl mx-auto">
+            We provide your all required <span className="text-primary-orange">handyman</span> services into your location
+          </h2>
+        </div>
 
-            <div className="grid sm:grid-cols-2 gap-6 mb-8">
-              {features.map((f) => (
-                <div
-                  key={f.title}
-                  className={`${f.bg} rounded-2xl p-6 text-white hover:scale-[1.02] transition-transform shadow-lg`}
-                >
-                  <div className="w-10 h-0.5 bg-white/50 mb-5" aria-hidden />
-                  <h3 className="font-bold text-lg mb-2">{f.title}</h3>
-                  <p className="text-white/90 text-sm leading-relaxed">{f.desc}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap gap-4">
-              <Link
-                href="#contact"
-                className="bg-primary-orange hover:bg-orange-600 text-white px-8 py-4 rounded-xl font-bold transition-all hover:scale-105 hover:shadow-lg hover:shadow-orange-500/30"
-              >
-                Request Service
-              </Link>
-              <Link
-                href="/membership"
-                className="border-2 border-primary-blue text-primary-blue hover:bg-primary-blue hover:text-white px-8 py-4 rounded-xl font-bold transition-all"
-              >
-                View Special Offers
-              </Link>
-            </div>
-          </div>
-
-          <div className="relative">
-            <div className="rounded-2xl overflow-hidden shadow-2xl ring-2 ring-white">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Left: image */}
+          <div className="relative order-2 lg:order-1">
+            <div className="rounded-2xl overflow-hidden shadow-xl">
               <Image
                 src="/projects/electrical-work.png"
                 alt="Handyman at work"
@@ -76,6 +53,44 @@ export default function About() {
                 height={438}
                 className="w-full object-cover aspect-[4/3]"
               />
+            </div>
+          </div>
+
+          {/* Right: content */}
+          <div className="order-1 lg:order-2">
+            <p className="text-slate-600 leading-relaxed mb-8">
+              World best handyman on low hanging fruit to identify a ballpark value added activity
+              DevOps, immersion along the information highway will close the loop on focusing.
+            </p>
+
+            <div className="space-y-6 mb-10">
+              {features.map((f) => (
+                <div key={f.title} className="flex gap-4 items-start">
+                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-primary-orange/10 flex items-center justify-center text-xl">
+                    {f.icon}
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-slate-900 text-lg mb-1">{f.title}</h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">{f.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Quick links - Fixhero style */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {quickLinks.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="group flex items-center gap-4 p-4 rounded-xl border border-slate-200 bg-white hover:border-primary-orange/50 hover:shadow-md transition-all"
+                >
+                  <span className="text-primary-orange group-hover:scale-110 transition-transform">→</span>
+                  <span className="font-semibold text-slate-800 group-hover:text-primary-orange transition-colors">
+                    {link.label}
+                  </span>
+                </Link>
+              ))}
             </div>
           </div>
         </div>

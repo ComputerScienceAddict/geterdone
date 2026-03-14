@@ -10,6 +10,7 @@ import WorkingProcess from "@/components/WorkingProcess";
 import Projects from "@/components/Projects";
 import Testimonials from "@/components/Testimonials";
 import CallToAction from "@/components/CallToAction";
+import Pricing from "@/components/Pricing";
 import FAQ from "@/components/FAQ";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
@@ -30,6 +31,7 @@ export default function Home() {
         <Projects />
         <Testimonials />
         <CallToAction />
+        <Pricing />
         <FAQ />
         <ContactSection />
       </main>

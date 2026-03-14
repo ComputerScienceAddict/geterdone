@@ -7,13 +7,13 @@ import { MEMBERSHIP_PLANS, PHONE } from "@/lib/constants";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-const planIds = ["basic", "pro", "premium"] as const;
+const planIds = ["residential", "commercial", "business"] as const;
 type PlanId = (typeof planIds)[number];
 
 function CheckoutContent() {
   const searchParams = useSearchParams();
   const planParam = searchParams.get("plan") as PlanId | null;
-  const [planId, setPlanId] = useState<PlanId>(planParam && planIds.includes(planParam) ? planParam : "pro");
+  const [planId, setPlanId] = useState<PlanId>(planParam && planIds.includes(planParam) ? planParam : "commercial");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
